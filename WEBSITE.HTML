@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Responsive Navbar</title>
+
+<!-- FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- navbar -->
+
+    <style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#fff;
+    padding-top:90px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+
+    background:#fff;
+    transition:0.4s ease;
+
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+}
+
+.navbar.scrolled{
+    padding:0;
+    box-shadow:0 5px 25px rgba(0,0,0,0.12);
+}
+
+/* NAV CONTAINER */
+
+.nav-container{
+    max-width:1250px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 25px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+ .logo img{
+    width:190px;
+    display:block;
+    object-fit:contain;
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    list-style:none;
+}
+
+.nav-links li{
+    position:relative;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#2b1571;
+    font-size:17px;
+    font-weight:500;
+    transition:0.3s;
+    position:relative;
+}
+
+/* UNDERLINE EFFECT */
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+
+    left:0;
+    bottom:-6px;
+
+    width:0%;
+    height:2px;
+
+    background:#2b1571;
+    transition:0.4s ease;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* =========================
+   CONTACT BUTTON
+========================= */
+
+.contact-btn{
+    border:2px solid #2b1571;
+    padding:10px 24px;
+    border-radius:30px;
+    transition:0.4s ease;
+}
+
+.contact-btn:hover{
+    background:#2b1571;
+    color:#fff !important;
+}
+
+.contact-btn::after{
+    display:none;
+}
+
+/* =========================
+   HAMBURGER
+========================= */
+
+.hamburger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:28px;
+    height:3px;
+    background:#2b1571;
+    margin:4px 0;
+    border-radius:5px;
+    transition:0.4s ease;
+}
+
+/* ACTIVE */
+
+.hamburger.active span:nth-child(1){
+    transform:rotate(45deg) translate(5px,5px);
+}
+
+.hamburger.active span:nth-child(2){
+    opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+    transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .hamburger{
+        display:flex;
+    }
+
+    .nav-links{
+        position:absolute;
+
+        top:100%;
+        left:0;
+
+        width:100%;
+        background:#fff;
+
+        flex-direction:column;
+        gap:28px;
+
+        padding:35px 0;
+
+        box-shadow:0 15px 25px rgba(0,0,0,0.08);
+
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+
+        transform:translateY(-20px);
+
+        transition:0.4s ease;
+    }
+
+    .nav-links.active{
+        opacity:1;
+        visibility:visible;
+        pointer-events:auto;
+
+        transform:translateY(0);
+    }
+
+    .contact-btn{
+        padding:10px 22px;
+    }
+
+}
+
+/* DEMO SECTION */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    color:#2b1571;
+    font-weight:700;
+}
+
+</style>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <!-- LOGO -->
+        <!-- <div class="logo">
+            Brand
+        </div> -->
+        <!-- LOGO -->
+          <div class="logo">
+            <img src="./images/truwell-imp.jpeg" alt="Truwell Logo">
+          </div>
+
+        <!-- NAV LINKS -->
+        <ul class="nav-links" id="navLinks">
+
+           
+            <li><a href="./WEBSITE.HTML">Home</a></li>
+
+            <li><a href="./about.html">About</a></li>
+
+            <li><a href="./sustainability444.html">Sustainability</a></li>
+
+            <div class="nav-item">
+
+  <div class="product-text" onclick="toggleMenu()">
+    Products
+    <span class="arrow" id="arrow">▼</span>
+  </div>
+
+  <ul class="dropdown" id="dropdownMenu">
+    <li><a href="./product-agriculture.html">Agriculture</a></li>
+    <li><a href="./agri-2.html">Storage tank</a></li>
+  </ul>
+
+</div>
+
+<style>
+
+/* NAV ITEM */
+
+.nav-item{
+  position:relative;
+  width:max-content;
+  user-select:none;
+}
+
+/* PRODUCT TEXT */
+
+.product-text{
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  color:#06006f;
+  font-size:17px;
+  font-weight:500;
+
+  cursor:pointer;
+  padding:10px 0;
+
+  transition:0.3s;
+}
+
+.product-text:hover{
+  color:#0b0b9d;
+}
+
+/* ARROW */
+
+.arrow{
+  font-size:10px;
+  transition:0.3s;
+}
+
+/* ROTATE ARROW */
+
+.arrow.rotate{
+  transform:rotate(180deg);
+}
+
+/* DROPDOWN */
+
+.dropdown{
+  position:absolute;
+  top:45px;
+  left:0;
+
+  width:240px;
+
+  background:#fff;
+
+  list-style:none;
+
+  border-radius:10px;
+  overflow:hidden;
+
+  box-shadow:0 12px 25px rgba(0,0,0,0.12);
+
+  opacity:0;
+  visibility:hidden;
+
+  transform:translateY(10px);
+
+  transition:0.3s;
+  z-index:100;
+}
+
+/* SHOW DROPDOWN */
+
+.dropdown.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+/* LINKS */
+
+.dropdown li a{
+  display:block;
+
+  padding:15px 20px;
+
+  text-decoration:none;
+  color:#111;
+
+  font-size:15px;
+  font-weight:500;
+
+  transition:0.3s;
+}
+
+.dropdown li a:hover{
+  background:#f5f5ff;
+  color:#06006f;
+  padding-left:28px;
+}
+
+</style>
+
+<script>
+
+function toggleMenu(){
+
+  const menu = document.getElementById("dropdownMenu");
+  const arrow = document.getElementById("arrow");
+
+  menu.classList.toggle("show");
+  arrow.classList.toggle("rotate");
+
+}
+
+/* CLOSE WHEN CLICK OUTSIDE */
+
+window.addEventListener("click", function(e){
+
+  const navItem = document.querySelector(".nav-item");
+
+  if(!navItem.contains(e.target)){
+
+    document
+      .getElementById("dropdownMenu")
+      .classList.remove("show");
+
+    document
+      .getElementById("arrow")
+      .classList.remove("rotate");
+  }
+
+});
+
+</script>
+
+            <li><a href="./blog33.html">Blog</a></li>
+
+            <li>
+                <a href="./contact22.html" class="contact-btn">
+                    Contact
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- HAMBURGER -->
+        <div class="hamburger" id="hamburger">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<script>
+
+/* =========================
+   HAMBURGER
+========================= */
+
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+
+hamburger.addEventListener("click", () => {
+
+    hamburger.classList.toggle("active");
+    navLinks.classList.toggle("active");
+
+});
+
+/* =========================
+   NAVBAR SCROLL
+========================= */
+
+window.addEventListener("scroll", () => {
+
+    const navbar = document.querySelector(".navbar");
+
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
+
+});
+
+</script>
+
+                                              <!-- navbar end -->
+
+ <style>
+    /* HERO */
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      padding:150px 7% 80px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:60px;
+      flex-wrap:wrap;
+      position:relative;
+    }
+
+    .hero::before{
+      content:"";
+      width:500px;
+      height:500px;
+      background:#dce4ff;
+      border-radius:50%;
+      position:absolute;
+      right:-150px;
+      top:100px;
+      z-index:-1;
+    }
+
+    .hero-left{
+      flex:1;
+      min-width:320px;
+      animation:slideLeft 1s ease;
+    }
+
+    .hero-left h1{
+      font-size:50px;
+      line-height:1.1;
+      color:#06006f;
+      margin-bottom:25px;
+    }
+
+    .hero-left p{
+      font-size:16px;
+      color:#555;
+      line-height:1.8;
+      max-width:650px;
+      margin-bottom:40px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      text-decoration:none;
+      padding:16px 34px;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.3s;
+      font-size: 17px;
+    }
+
+    .primary-btn{
+      background:#06006f;
+      color:#fff;
+    }
+
+    .primary-btn:hover{
+      transform:translateY(-5px);
+      background:#0b0b9d;
+    }
+
+    .secondary-btn{
+      border:2px solid #06006f;
+      color:#06006f;
+    }
+
+    .secondary-btn:hover{
+      background:#06006f;
+      color:#fff;
+    }
+
+    /* IMAGE */
+
+    .hero-right{
+      flex:1;
+      min-width:320px;
+      display:flex;
+      justify-content:center;
+      animation:slideRight 1s ease;
+    }
+
+    .hero-right img{
+      width:100%;
+      max-width:650px;
+      border-radius:30px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    /* STATS */
+
+    .stats{
+      width:100%;
+      padding:60px 7% 100px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      background-color: #06006f;
+    }
+
+    .stat-card{
+      background:#fff;
+      padding:40px 30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.4s;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+    }
+
+    .stat-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .stat-card h2{
+      font-size:38px;
+      color:#06006f;
+      margin-bottom:10px;
+    }
+
+    .stat-card p{
+      color:#666;
+      font-size:17px;
+    }
+
+   
+
+    /* ANIMATIONS */
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    @keyframes slideLeft{
+      from{
+        opacity:0;
+        transform:translateX(-80px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    @keyframes slideRight{
+      from{
+        opacity:0;
+        transform:translateX(80px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-left h1{
+        font-size:52px;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+    
+
+    }
+    
+
+  </style>
+
+
+<body>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-left">
+
+      <h1>
+        Smart Industrial <br>
+        Solutions
+      </h1>
+
+      <p>
+        Delivering durable water tanks, premium piping systems and
+        modern infrastructure products designed for long lasting
+        performance and reliability.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn primary-btn">Explore</a>
+        <a href="#" class="btn secondary-btn">Get Quote</a>
+      </div>
+
+    </div>
+
+    <div class="hero-right">
+
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Industry">
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <div class="stat-card">
+      <h2>50+</h2>
+      <p>Years Experience</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>500+</h2>
+      <p>Projects Completed</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>100%</h2>
+      <p>Quality Products</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>24/7</h2>
+      <p>Customer Support</p>
+    </div>
+
+  </section>
+
+                                                    <!-- services -->
+
+  <!-- SERVICES SECTION -->
+
+<section class="services">
+
+  <div class="services-top">
+
+    <p class="service-tag">OUR SERVICES</p>
+
+    <p class="service-desc">
+      We provide innovative industrial products and trusted services
+      with high durability, modern technology and long lasting performance.
+    </p>
+
+  </div>
+
+  <div class="service-grid">
+
+    <!-- CARD 1 -->
+
+    <div class="service-card">
+
+      <div class="service-icon">💧</div>
+
+      <h3>Water Tanks</h3>
+
+      <p>
+        Durable roto mould tanks with premium quality materials
+        designed for long term water storage solutions.
+      </p>
+
+      <a href="#">
+        Read More →
+      </a>
+
+    </div>
+
+    <!-- CARD 2 -->
+
+    <div class="service-card">
+
+      <div class="service-icon">⚙️</div>
+
+      <h3>PVC Pipes</h3>
+
+      <p>
+        High performance PVC piping systems with corrosion resistance
+        and superior strength for every project.
+      </p>
+
+      <a href="#">
+        Read More →
+      </a>
+
+    </div>
+
+    <!-- CARD 3 -->
+
+    <div class="service-card">
+
+      <div class="service-icon">🏗️</div>
+
+      <h3>Installation</h3>
+
+      <p>
+        Professional installation services with modern equipment
+        and experienced technical support.
+      </p>
+
+      <a href="#">
+        Read More →
+      </a>
+
+    </div>
+
+    <!-- CARD 4 -->
+
+    <div class="service-card">
+
+      <div class="service-icon">🚚</div>
+
+      <h3>Fast Delivery</h3>
+
+      <p>
+        Safe transportation and quick product delivery services
+        across multiple locations with trusted handling.
+      </p>
+
+      <a href="#">
+        Read More →
+      </a>
+
+    </div>
+
+    <!-- CARD 5 -->
+
+    <div class="service-card">
+
+      <div class="service-icon">🛠️</div>
+
+      <h3>Maintenance</h3>
+
+      <p>
+        Reliable maintenance support and product servicing
+        for long lasting industrial performance.
+      </p>
+
+      <a href="#">
+        Read More →
+      </a>
+
+    </div>
+
+    <!-- CARD 6 -->
+
+    <div class="service-card">
+
+      <div class="service-icon">🌍</div>
+
+      <h3>Eco Solutions</h3>
+
+      <p>
+        Sustainable and eco-friendly industrial solutions
+        focused on energy efficiency and environmental care.
+      </p>
+
+      <a href="#">
+        Read More →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SERVICES */
+
+.services{
+  width:100%;
+  padding:100px 7%;
+  background:#f5f7fb;
+}
+
+/* TOP CONTENT */
+
+.services-top{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.service-tag{
+  color:#06006f;
+  font-size:33px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+
+.service-desc{
+  max-width:750px;
+  margin:auto;
+  color:#666;
+  font-size:17px;
+  line-height:1.8;
+}
+
+/* GRID */
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+
+.service-card{
+  background:#fff;
+  padding:30px 20px;
+  border-radius:25px;
+
+  transition:0.4s;
+  position:relative;
+  overflow:hidden;
+
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.service-card::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:5px;
+  background:#06006f;
+  top:0;
+  left:0;
+}
+
+.service-card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* ICON */
+
+.service-icon{
+  width:70px;
+  height:70px;
+
+  background:#eef1ff;
+  color:#06006f;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:18px;
+
+  font-size:34px;
+  margin-bottom:25px;
+
+  transition:0.3s;
+}
+
+.service-card:hover .service-icon{
+  transform:rotate(8deg) scale(1.08);
+}
+
+/* TEXT */
+
+.service-card h3{
+  font-size:22px;
+  color:#06006f;
+  margin-bottom:14px;
+}
+
+.service-card p{
+  color:#666;
+  line-height:1.8;
+  margin-bottom:25px;
+  font-size:16px;
+}
+
+/* BUTTON */
+
+.service-card a{
+  text-decoration:none;
+  color:#06006f;
+  font-weight:700;
+  transition:0.3s;
+}
+
+.service-card a:hover{
+  letter-spacing:1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .services{
+    padding:80px 5%;
+  }
+
+
+  .service-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+}
+
+@media(max-width:650px){
+
+  
+  .service-desc{
+    font-size:16px;
+  }
+
+  .service-grid{
+    grid-template-columns:1fr;
+  }
+
+  .service-card{
+    padding:35px 25px;
+  }
+
+  .service-card h3{
+    font-size:24px;
+  }
+
+}
+
+</style>
+
+                                                    <!-- services end -->
+
+                                                    <!-- why choose us -->
+
+    
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+
+
+/* SECTION */
+
+.why-area{
+    width:100%;
+    padding:90px 6%;
+}
+
+/* TOP */
+
+.why-top{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.mini-title{
+    color:#06006f !important;
+    font-size:30px !important;
+    font-weight:700;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+
+
+.why-top p{
+    max-width:750px;
+    margin:auto;
+    color:#666;
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* MAIN WRAPPER */
+
+.why-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:50px;
+    width:100%;
+}
+
+/* CARDS */
+
+.why-cards{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+}
+
+/* CARD */
+
+.why-box{
+    background:#f5f7fb;
+    padding:30px 24px;
+    border-radius:20px;
+    transition:.4s;
+    width:100%;
+}
+
+.why-box:hover{
+    transform:translateY(-8px);
+}
+
+.icon-box{
+    width:65px;
+    height:65px;
+    background:#06006f;
+    color:#fff;
+    border-radius:16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.why-box h3{
+    font-size:22px;
+    color:#06006f;
+    margin-bottom:12px;
+}
+
+.why-box p{
+    color:#666;
+    line-height:1.7;
+    font-size:15px;
+}
+
+/* IMAGE */
+
+.why-image{
+    flex:1;
+    position:relative;
+    width:100%;
+}
+
+.why-image img{
+    width:100%;
+    border-radius:25px;
+    display:block;
+    object-fit:cover;
+}
+
+/* FLOAT CARD */
+
+.floating-card{
+    position:absolute;
+    left:20px;
+    bottom:20px;
+
+    background:#06006f;
+    color:#fff;
+
+    padding:18px 24px;
+    border-radius:16px;
+}
+
+.floating-card h3{
+    font-size:34px;
+    margin-bottom:5px;
+}
+
+.floating-card p{
+    font-size:14px;
+}
+
+/* =========================
+TABLET
+========================= */
+
+@media(max-width:992px){
+
+    .why-wrapper{
+        flex-direction:column-reverse;
+    }
+
+    .why-cards{
+        width:100%;
+    }
+
+    .why-image{
+        width:100%;
+    }
+
+    .why-top h2{
+        font-size:40px;
+    }
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .why-area{
+        padding:70px 5%;
+    }
+
+    .why-top{
+        margin-bottom:40px;
+    }
+
+    .why-top h2{
+        font-size:32px;
+    }
+
+    .why-top p{
+        font-size:15px;
+    }
+
+    .why-cards{
+        grid-template-columns:1fr;
+    }
+
+    .why-box{
+        padding:24px 20px;
+    }
+
+    .icon-box{
+        width:58px;
+        height:58px;
+        font-size:24px;
+    }
+
+    .why-box h3{
+        font-size:20px;
+    }
+
+    .floating-card{
+        left:15px;
+        right:15px;
+        bottom:15px;
+        width:auto;
+    }
+
+}
+
+/* =========================
+SMALL MOBILE
+========================= */
+
+@media(max-width:480px){
+
+    .why-area{
+        padding:60px 4%;
+    }
+
+    .why-top h2{
+        font-size:26px;
+    }
+
+    .why-top p{
+        font-size:14px;
+    }
+
+    .why-box{
+        padding:20px 18px;
+    }
+
+    .why-box h3{
+        font-size:18px;
+    }
+
+    .why-box p{
+        font-size:13px;
+    }
+
+    .floating-card{
+        padding:14px 16px;
+    }
+
+    .floating-card h3{
+        font-size:22px;
+    }
+
+    .floating-card p{
+        font-size:12px;
+    }
+
+}
+
+</style>
+
+
+<section class="why-area">
+
+    <!-- TOP -->
+
+    <div class="why-top">
+
+        <p class="mini-title">
+            WHY CHOOSE US
+        </p>
+
+
+        <p>
+            We provide advanced industrial products with innovative
+            technology, premium materials and trusted customer support
+            for modern infrastructure needs.
+        </p>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="why-wrapper">
+
+        <!-- LEFT -->
+
+        <div class="why-cards">
+
+            <div class="why-box">
+
+                <div class="icon-box">🏆</div>
+
+                <h3>Premium Quality</h3>
+
+                <p>
+                    High strength products manufactured with
+                    modern quality standards.
+                </p>
+
+            </div>
+
+            <div class="why-box">
+
+                <div class="icon-box">🤝</div>
+
+                <h3>Trusted Service</h3>
+
+                <p>
+                    Reliable customer support and professional
+                    assistance for every project.
+                </p>
+
+            </div>
+
+            <div class="why-box">
+
+                <div class="icon-box">✨</div>
+
+                <h3>Modern Design</h3>
+
+                <p>
+                    Innovative and stylish industrial solutions
+                    designed for modern infrastructure.
+                </p>
+
+            </div>
+
+            <div class="why-box">
+
+                <div class="icon-box">🚚</div>
+
+                <h3>Quick Delivery</h3>
+
+                <p>
+                    Safe transportation and timely delivery
+                    for every customer requirement.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="why-image">
+
+            <img 
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop"
+            alt="Industry">
+
+            <div class="floating-card">
+
+                <h3>40+</h3>
+
+                <p>Years Of Experience</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+                                               
+
+                                                    <!-- why choose us end -->
+
+                                        <!-- footer section  -->
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- LEFT -->
+    <div class="footer-col footer-about">
+      <div class="footer-logo-wrap">
+        <img src="./images/truwell-imp.jpeg" alt="Truwell Logo" class="footer-logo">
+
+        <!-- 40+ YEARS -->
+        <div class="years-badge">
+          <span>40+</span>
+          <small>YEARS</small>
+        </div>
+      </div>
+
+      <p>
+        Truwell has a vast dealer and distributor network throughout South India.
+        We are pleased to make this network expanded globally.
+      </p>
+    </div>
+
+    <!-- CENTER -->
+    <div class="footer-col">
+      <h3>Products</h3>
+
+      <ul class="footer-links">
+        <li><a href="#">Agriculture</a></li>
+        <li><a href="#">Plumbing</a></li>
+        <li><a href="#">Storage Tanks</a></li>
+        <li><a href="#">PVC Hoses</a></li>
+        <li><a href="#">Electric Conduit</a></li>
+      </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="footer-col footer-contact">
+      <h3>Contact us</h3>
+
+      <p>
+        <strong>TRUWELL PIPES AND FITTINGS,</strong><br>
+        G-34, SIDCO Industrial Estate, Kakkalur,<br>
+        Thiruvallur - 602003.
+      </p>
+      
+
+      <p class="contact-item">
+        <i class="fa-solid fa-phone"></i>
+        +91 6374 687 998
+      </p>
+
+      <p class="contact-item">
+        <i class="fa-solid fa-envelope"></i>
+        perumal.sakthimurugan@gmail.com
+      </p>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    Copyrights © 2026 Truwell. All rights reserved. |
+    Powered By Why Global Services
+  </div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/916374687998" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</footer>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+/* ===== FOOTER ===== */
+.footer{
+    background:#03006f;
+    color:#fff;
+    width:100%;
+    position:relative;
+    overflow:hidden;
+    margin-top:60px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* CONTAINER */
+.footer-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    gap:60px;
+    padding:45px 0;
+    flex-wrap:wrap;
+}
+
+/* COLUMNS */
+.footer-col{
+    flex:1;
+    min-width:250px;
+}
+
+/* LOGO */
+.footer-logo-wrap{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+}
+
+.footer-logo{
+    width:90px;
+    object-fit:contain;
+}
+
+/* YEARS BADGE */
+.years-badge{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:linear-gradient(145deg,#ffcf40,#d09a00);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    border:4px solid #f5d56b;
+    box-shadow:0 0 15px rgba(255,215,0,0.4);
+    animation:pulse 2s infinite;
+}
+
+.years-badge span{
+    font-size:10px;
+    font-weight:700;
+    line-height:1;
+}
+
+.years-badge small{
+    font-size:8px;
+    font-weight:600;
+    margin-top:2px;
+}
+
+/* ABOUT */
+.footer-about p{
+    font-size:17px;
+    line-height:1.8;
+    max-width:450px;
+    color:#f0f0f0;
+}
+
+/* HEADINGS */
+.footer-col h3{
+    font-size:20px;
+    margin-bottom:30px;
+    position:relative;
+    display:inline-block;
+    font-weight:700;
+}
+
+.footer-col h3::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-10px;
+    width:80px;
+    height:2px;
+    background:#fff;
+}
+
+/* LINKS */
+.footer-links{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.footer-links li{
+    margin-bottom:18px;
+}
+
+.footer-links a{
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    padding-left:10px;
+    color:#d6d6ff;
+}
+
+/* CONTACT */
+.footer-contact p{
+    font-size:15px;
+    line-height:1.8;
+    color:#f3f3f3;
+}
+
+.contact-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:18px;
+}
+
+.contact-item i{
+    font-size:18px;
+}
+
+/* BOTTOM */
+.footer-bottom{
+    background:#243f99;
+    text-align:center;
+    padding:22px 10px;
+    font-size:15px;
+    color:#fff;
+}
+
+/* WHATSAPP */
+.whatsapp-float{
+    position:fixed;
+    right:25px;
+
+    /* MOSTLY MIDDLE PAGE */
+    bottom:120px;
+
+    width:47px;
+    height:47px;
+    background:#25D366;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    text-decoration:none;
+    z-index:99999;
+
+    box-shadow:
+    0 0 0 0 rgba(37,211,102,0.7),
+    0 10px 25px rgba(0,0,0,0.25);
+
+    animation:whatsappPulse 2s infinite;
+    transition:0.3s;
+}
+
+.whatsapp-float:hover{
+    transform:scale(1.12);
+}
+
+
+/* ANIMATIONS */
+@keyframes whatsappPulse{
+    0%{
+        box-shadow:
+        0 0 0 0 rgba(37,211,102,0.7),
+        0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    70%{
+        box-shadow:
+        0 0 0 22px rgba(37,211,102,0),
+        0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    100%{
+        box-shadow:
+        0 0 0 0 rgba(37,211,102,0),
+        0 10px 25px rgba(0,0,0,0.25);
+    }
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.06);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+
+    .footer-container{
+        gap:40px;
+    }
+
+    .footer-col h3{
+        font-size:22px;
+    }
+
+    .footer-links a,
+    .footer-contact p,
+    .footer-about p{
+        font-size:14px;
+    }
+}
+
+
+@media(max-width:768px){
+
+    .footer-container{
+        flex-direction:column;
+        text-align:left;
+    }
+
+    .footer-logo{
+        width:150px;
+    }
+
+    .whatsapp-float{
+        width:45px;
+        height:45px;
+        font-size:34px;
+        right:18px;
+        bottom:90px;
+    }
+
+    .footer-bottom{
+        font-size:15px;
+        line-height:1.7;
+        padding:18px;
+    }
+}
+</style>
+                                     <!-- footer section  -->
+
+
+</body>
+</html>
